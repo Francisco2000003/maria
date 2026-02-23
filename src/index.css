@@ -1,0 +1,29 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+/* Mejoras pro */
+:root { color-scheme: light; }
+* { -webkit-tap-highlight-color: transparent; }
+/* Typing para Footer (simple y seguro) */
+@keyframes typingFooter {
+  0% { width: 0; }
+  100% { width: 100%; }
+}
+@keyframes blinkFooter {
+  50% { border-color: transparent; }
+  100% { border-color: currentColor; }
+}
+
+.footer-typing {
+  display: inline-block;
+  width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  border-right: 2px solid rgba(0,0,0,.6);
+  padding-right: .5rem;
+}
+
+/* ✅ Solo cuando se agregue esta clase, corre la animación */
+.footer-typing.is-typing {
+  animation: typingFooter 2.2s steps(14) 1 forwards, blinkFooter .7s step-end infinite;
+}
